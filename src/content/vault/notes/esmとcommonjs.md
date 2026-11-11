@@ -6,7 +6,7 @@ topics:
   - Node.js
 stage: budding
 created: 2026-10-04
-updated: 2026-10-12
+updated: 2026-11-11
 ---
 
 どちらも、ソースコードを整理・分割して、別ファイルで定義した変数や関数を使えるようにする仕組み。
@@ -65,3 +65,15 @@ ESM（ECMAScript Modules）は `import` / `export` の構文が固定されて�
 ESMからCommonJSを読み込むことは比較的容易ですが、CommonJSからESMを読み込む場合は `require()` が使えず、動的 `import()` が必要になります。また、ESMでは `__dirname` や `__filename` が利用できない、`require()` が使えないなど、CommonJSとは異なる仕様もあります。
 
 そのため新規開発ではESMへの統一を基本としつつ、既存ライブラリとの互換性を考慮して段階的に移行するのが一般的です。
+
+## 関連用語
+
+- **バンドル**
+  - `import` / `export` でつながった多数のモジュールを、依存関係を解決して正しい順序で1つ（または少数）のファイルにまとめること
+  - まとめる道具がバンドラ（webpack、Vite、esbuild など）
+- **Tree Shaking**
+  - 使われていない `export` を、最終的なバンドルから落とすこと
+  - ESM の静的解析ができる性質があって初めて成り立つ（上の「静的解析できることのメリット」）
+- **barrel file**
+  - `index.ts` のように、ディレクトリ配下の `export` を1か所にまとめて再 export するファイル
+  - `export *` を多用すると依存グラフが粗くなり、Tree Shaking が効くかどうかがバンドラの実装に左右されやすくなる
